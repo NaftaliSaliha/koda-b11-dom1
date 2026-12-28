@@ -12,28 +12,46 @@ const formula = {
     }
 }
 
-const box = document.querySelector(".box");
+const box = document.querySelector(".result");
+const arr = [];
 
 const form = document.querySelector("form");
 form.addEventListener("submit", function (event) {
     event.preventDefault();
+    const data = new FormData(event.target);
 
-    const div = document.createElement("div");
-    div.setAttribute("class", "result-container");
+    arr.push(Object.fromEntries(data.entries()));
 
-    const celcius = document.createElement("span");
-    celcius.textContent = "Celcius: " + event.target.celcius.value;
+    box.replaceChildren();
 
-    const fahrenheit = document.createElement("span");
-    fahrenheit.textContent = "Fahrenheit: " + formula.f(event.target.celcius.value);
+    arr.forEach((e) => {
+        const div = document.createElement("div");
+        div.setAttribute("class", "result-container");
 
-    const kelvin = document.createElement("span");
-    kelvin.textContent = "Kelvin: " + formula.k(event.target.celcius.value);
+        e.celcius = parseInt(e.celcius);
 
-    const reamur = document.createElement("span");
-    reamur.textContent = "Reamur: " + formula.r(event.target.celcius.value);
+        if (Number.isFinite(e.celcius)) {
+            const celcius = document.createElement("span");
+            celcius.textContent = "Celcius: " + e.celcius;
 
-    div.append(celcius, fahrenheit, kelvin, reamur);
+            const fahrenheit = document.createElement("span");
+            fahrenheit.textContent = "Fahrenheit: " + formula.f(e.celcius);
 
-    box.append(div);
+            const kelvin = document.createElement("span");
+            kelvin.textContent = "Kelvin: " + formula.k(e.celcius);
+
+            const reamur = document.createElement("span");
+            reamur.textContent = "Reamur: " + formula.r(e.celcius);
+
+            div.append(celcius, fahrenheit, kelvin, reamur);
+        } else {
+            const span = document.createElement("span");
+            span.textContent = "Input is invalid!";
+            div.append(span);
+        }
+
+        box.append(div);
+    })
+
+    console.log(arr)
 })
