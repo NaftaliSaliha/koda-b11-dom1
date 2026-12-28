@@ -1,9 +1,5 @@
 # Convert Celcius
-A project to demonstrate DOM using selector:
-- getElementById
-- getElementsByTagName
-- querySelector
-- querySelectorAll
+A project to convert temperature from Celcius to Fahrenheit, Kelvin, and Reamur.
 
 ## Screenshot
-![page-ss](conv-c.png)
+![page-ss](form.png)

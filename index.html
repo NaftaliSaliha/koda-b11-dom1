@@ -4,54 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Convert Temp</title>
-
-    <style>
-        .box {
-            font-family: Arial, Helvetica, sans-serif;
-            width: 300px;
-            background-color: #d4d4d4;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 6px 18px #a8a8a8;
-        }
-        .box div {
-            padding-bottom: 10px;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="box">
-        <h1>Celcius Conversion</h1>
-        <div class="temp">
-            <span>Celcius:</span>
-            <span id="celcius">5</span>
+        <div class="input-container">
+            <h1>Celcius Conversion</h1>
+            <form class="temp">
+                <label for="celcius">Celcius:</label>
+                <input type="number" name="celcius" id="celcius">
+                <button type="submit">Submit</button>
+            </form>
         </div>
-        <div class="fahrenheit">Fahrenheit: </div>
-        <div class="kelvin">Kelvin: </div>
-        <div class="reamur">Reamur: </div>
     </div>
 
-    <script type="text/javascript">
-        const c = document.getElementById("celcius").textContent
-        parseInt(c)
-
-        const formula = {
-            f: (c) => {
-                return c * 9/5 + 32
-            },
-
-            k: (c) => {
-                return c + 273.15
-            },
-
-            r: (c) => {
-                return c * 4/5
-            }
-        }
-
-        document.querySelector(".fahrenheit").textContent += formula.f(c)
-        document.querySelectorAll("div")[3].textContent += formula.k(c)
-        document.getElementsByTagName("div")[4].textContent += formula.r(c)
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
