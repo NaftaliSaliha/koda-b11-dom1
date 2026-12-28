@@ -52,6 +52,4 @@ form.addEventListener("submit", function (event) {
 
         box.append(div);
     })
-
-    console.log(arr)
 })
