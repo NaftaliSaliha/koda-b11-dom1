@@ -12,41 +12,40 @@ const formula = {
     }
 }
 
-const box = document.querySelector(".result");
+const box = $(".result");
 const arr = [];
 
-const form = document.querySelector("form");
-form.addEventListener("submit", function (event) {
+const form = $("form");
+form.on("submit", function (event) {
     event.preventDefault();
-    const data = new FormData(event.target);
 
-    arr.push(Object.fromEntries(data.entries()));
-
-    box.replaceChildren();
+    const data = Object.fromEntries(new URLSearchParams($(this).serialize()).entries());
+    arr.push(data);
+    box.empty();
 
     arr.forEach((e) => {
-        const div = document.createElement("div");
-        div.setAttribute("class", "result-container");
+        const div = $("<div>");
+        div.addClass("result-container");
 
         e.celcius = parseInt(e.celcius);
 
         if (Number.isFinite(e.celcius)) {
-            const celcius = document.createElement("span");
-            celcius.textContent = "Celcius: " + e.celcius;
+            const celcius = $("<span>");
+            celcius.text("Celcius: " + e.celcius);
 
-            const fahrenheit = document.createElement("span");
-            fahrenheit.textContent = "Fahrenheit: " + formula.f(e.celcius);
+            const fahrenheit = $("<span>");
+            fahrenheit.text("Fahrenheit: " + formula.f(e.celcius));
 
-            const kelvin = document.createElement("span");
-            kelvin.textContent = "Kelvin: " + formula.k(e.celcius);
+            const kelvin = $("<span>");
+            kelvin.text("Kelvin: " + formula.k(e.celcius));
 
-            const reamur = document.createElement("span");
-            reamur.textContent = "Reamur: " + formula.r(e.celcius);
+            const reamur = $("<span>");
+            reamur.text("Reamur: " + formula.r(e.celcius));
 
             div.append(celcius, fahrenheit, kelvin, reamur);
         } else {
-            const span = document.createElement("span");
-            span.textContent = "Input is invalid!";
+            const span = $("<span>");
+            span.text("Input is invalid!");
             div.append(span);
         }
 
